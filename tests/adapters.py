@@ -559,7 +559,16 @@ def get_tokenizer(
     Returns:
         A BPE tokenizer that uses the provided vocab, merges, and special tokens.
     """
-    raise NotImplementedError
+    from cs336.tokenizer.bpe_tokenizer import BPETokenizer
+    tokenizer = BPETokenizer(
+        vocab_size=len(vocab),
+        special_tokens=special_tokens or [],
+        text_separate_tokens=["<|endoftext|>"]
+    )
+    tokenizer.vocabulary = vocab
+    tokenizer.merges = merges
+    tokenizer._rebuild_token_caches()
+    return tokenizer
 
 
 def run_train_bpe(
@@ -589,4 +598,11 @@ def run_train_bpe(
                 representing that <token1> was merged with <token2>.
                 Merges are ordered by order of creation.
     """
-    raise NotImplementedError
+    from cs336.tokenizer.bpe_tokenizer import BPETokenizer
+    text_separate_tokens = kwargs.get("text_separate_tokens", ["<|endoftext|>"])
+    tokenizer = BPETokenizer(
+        vocab_size=vocab_size,
+        special_tokens=special_tokens,
+        text_separate_tokens=text_separate_tokens
+    )
+    return tokenizer.train(str(input_path))
